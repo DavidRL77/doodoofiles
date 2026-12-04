@@ -41,6 +41,7 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 hl.bind(mainMod .. " + TAB",   hl.dsp.window.cycle_next())
+hl.bind("ALT + TAB", hl.dsp.focus({ last = true}))
 hl.bind(mainMod .. " + SHIFT + TAB",   hl.dsp.window.cycle_next({ next = false }))
 
 for i = 1, 10 do
