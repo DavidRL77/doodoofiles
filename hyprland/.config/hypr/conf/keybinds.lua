@@ -41,6 +41,7 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 hl.bind(mainMod .. " + TAB",   hl.dsp.window.cycle_next())
+hl.bind("ALT + TAB", hl.dsp.focus({ last = true}))
 hl.bind(mainMod .. " + SHIFT + TAB",   hl.dsp.window.cycle_next({ next = false }))
 
 for i = 1, 10 do
@@ -89,6 +90,9 @@ hl.bind(mainMod .. " + Next", hl.dsp.exec_cmd("playerctl next"))
 -- Extra
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("$WALLPAPER_COMMAND $(xdg-user-dir WALLPAPERS)/*"))
+-- This one re-applies the current wallpaper by reading the real path from the symlink.
+-- Useful for when I'm creating themes to quickly apply color changes.
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("$WALLPAPER_COMMAND $(readlink $HOME/.cache/wallpaper/current_wallpaper)"))
 
 -- Discord
 hl.bind("CTRL + SHIFT + Period", hl.dsp.global("discord:discord-toggle-mute"))
