@@ -99,7 +99,7 @@ function view() {
 
 	clear
 	echo "ID: $id"
-	timg -C $file
+	timg -C $file -U
 }
 
 # Parse all valid arguments
