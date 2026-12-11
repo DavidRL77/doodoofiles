@@ -4,6 +4,7 @@ set -o pipefail # Don't swallow error codes on pipes
 tmp_folder=/tmp/booru-tui-$$
 args=()
 page=0
+current=-1
 
 function echoerr() {
 	echo -e "\033[0;31m$@\033[0m"
@@ -44,6 +45,7 @@ function download_page() {
 	local i=1
 	for id in $results; do
 		file="$(booru-cli download ${args[@]} --id $id --destination $page_folder)"
+		setfattr -n "user.id" -v $id $file
 		mv $file ${file%/*}/$i # Rename file to its index
 		((i++))
 	done
@@ -93,8 +95,10 @@ function paginate() {
 function view() {
 	local i=${1:-1}
 	local file="$tmp_folder/$page/$i"
+	local id="$(getfattr -n user.id "$file" --absolute-names --only-values)"
 
 	clear
+	echo "ID: $id"
 	timg -C $file
 }
 
